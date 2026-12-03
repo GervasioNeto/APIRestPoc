@@ -1,8 +1,10 @@
 package com.example.painel.exceptions;
 
-/** Paciente, consultório etc. inexistente: o handler global responde 404. */
-public class RecursoNaoEncontradoException extends RuntimeException {
+import org.springframework.http.HttpStatus;
+
+/** Paciente, consultório etc. inexistente: 404. */
+public class RecursoNaoEncontradoException extends NegocioException {
     public RecursoNaoEncontradoException(String mensagem) {
-        super(mensagem);
+        super(HttpStatus.NOT_FOUND, mensagem);
     }
 }

@@ -9,6 +9,7 @@ import com.example.painel.enums.TipoStatus;
 import com.example.painel.repository.ConsultorioRepository;
 import com.example.painel.repository.PacienteRepository;
 import com.example.painel.repository.ProtocoloTempoRepository;
+import com.example.painel.exceptions.ConflitoDeEtapaException;
 import com.example.painel.services.PacienteService.Etapa;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -20,7 +21,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Arrays;
 import java.util.EnumSet;
@@ -91,11 +91,11 @@ class PacienteEtapaTests {
         TipoStatus statusAntes = paciente.getStatus();
 
         assertThatThrownBy(() -> acao.executar.accept(service, 1L))
-                .isInstanceOf(ResponseStatusException.class)
+                .isInstanceOf(ConflitoDeEtapaException.class)
                 .satisfies(e -> {
-                    ResponseStatusException erro = (ResponseStatusException) e;
-                    assertThat(erro.getStatusCode()).isEqualTo(HttpStatus.CONFLICT);
-                    assertThat(erro.getReason()).startsWith("Não é possível").endsWith("Atualize a tela.");
+                    ConflitoDeEtapaException erro = (ConflitoDeEtapaException) e;
+                    assertThat(erro.getStatus()).isEqualTo(HttpStatus.CONFLICT);
+                    assertThat(erro.getMessage()).startsWith("Não é possível").endsWith("Atualize a tela.");
                 });
 
         assertThat(paciente.getStatus()).isEqualTo(statusAntes);

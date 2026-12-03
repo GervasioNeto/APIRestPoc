@@ -1,12 +1,12 @@
 package com.example.painel.exceptions;
 
-import com.example.painel.services.IndicadorService;
 import com.fasterxml.jackson.databind.JsonMappingException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.ErrorResponse;
@@ -14,6 +14,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.context.request.async.AsyncRequestNotUsableException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -23,7 +24,7 @@ import java.util.stream.Collectors;
 /**
  * Toda resposta de erro da API sai como { "erro": "<mensagem em português>" }:
  * 404 recurso não encontrado, 400 dados inválidos, 409 conflito de etapa (ou restrição do banco) e
- * 500 com mensagem genérica (o detalhe fica só no log).
+ * 5xx com mensagem genérica (o detalhe fica só no log).
  */
 @RestControllerAdvice
 public class ApiExceptionHandler {
@@ -34,9 +35,16 @@ public class ApiExceptionHandler {
     static final String VINCULADO_A_OUTROS_DADOS =
             "Não é possível concluir a operação: o registro está vinculado a outros dados.";
 
-    @ExceptionHandler(RecursoNaoEncontradoException.class)
-    public ResponseEntity<Map<String, String>> naoEncontrado(RecursoNaoEncontradoException ex) {
-        return erro(HttpStatus.NOT_FOUND, ex.getMessage());
+    @ExceptionHandler(NegocioException.class)
+    public ResponseEntity<Map<String, String>> negocio(NegocioException ex) {
+        return erro(ex.getStatus(), ex.getMessage());
+    }
+
+    // Quem chamou fechou a conexão (ex.: TV do painel desligada, no SSE): não há para quem responder.
+    // Não é falha da API, então não vira 500 nem erro no log.
+    @ExceptionHandler(AsyncRequestNotUsableException.class)
+    public void clienteDesconectado(AsyncRequestNotUsableException ex) {
+        log.debug("Cliente desconectou antes do fim da resposta: {}", ex.getMessage());
     }
 
     // Restrição do banco (ex.: excluir consultório com pacientes vinculados). O detalhe do SQL fica só no log.
@@ -46,16 +54,13 @@ public class ApiExceptionHandler {
         return erro(HttpStatus.CONFLICT, VINCULADO_A_OUTROS_DADOS);
     }
 
-    @ExceptionHandler(IndicadorService.PeriodoInvalidoException.class)
-    public ResponseEntity<Map<String, String>> periodoInvalido(IndicadorService.PeriodoInvalidoException ex) {
-        return erro(HttpStatus.BAD_REQUEST, ex.getMessage());
-    }
-
-    // 400/409 que o service já lança com motivo em português.
+    // Os services usam NegocioException; aqui ficam os que vierem do Spring ou de código futuro.
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<Map<String, String>> comStatus(ResponseStatusException ex) {
-        String motivo = ex.getReason() != null ? ex.getReason() : mensagemPadrao(ex.getStatusCode());
-        return erro(ex.getStatusCode(), ex.getStatusCode().is5xxServerError() ? ERRO_INTERNO : motivo);
+        if (ex.getStatusCode().is5xxServerError()) {
+            return erroInterno(ex.getStatusCode(), ex);
+        }
+        return erro(ex.getStatusCode(), ex.getReason() != null ? ex.getReason() : mensagemPadrao(ex.getStatusCode()));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
@@ -90,15 +95,18 @@ public class ApiExceptionHandler {
         return erro(HttpStatus.BAD_REQUEST, "Corpo da requisição inválido.");
     }
 
-    // Demais erros do próprio Spring (rota inexistente, método não permitido...) mantêm o status deles;
-    // qualquer outra coisa é 500 sem detalhe interno.
+    // Demais erros do próprio Spring (rota inexistente, método não permitido...) mantêm o status deles,
+    // inclusive os 5xx; qualquer outra coisa é 500. Nenhum 5xx mostra detalhe interno.
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, String>> inesperado(Exception ex) {
-        if (ex instanceof ErrorResponse resposta && !resposta.getStatusCode().is5xxServerError()) {
-            return erro(resposta.getStatusCode(), mensagemPadrao(resposta.getStatusCode()));
-        }
+        HttpStatusCode status = ex instanceof ErrorResponse resposta
+                ? resposta.getStatusCode() : HttpStatus.INTERNAL_SERVER_ERROR;
+        return status.is5xxServerError() ? erroInterno(status, ex) : erro(status, mensagemPadrao(status));
+    }
+
+    private static ResponseEntity<Map<String, String>> erroInterno(HttpStatusCode status, Exception ex) {
         log.error("Erro não tratado na API", ex);
-        return erro(HttpStatus.INTERNAL_SERVER_ERROR, ERRO_INTERNO);
+        return erro(status, ERRO_INTERNO);
     }
 
     private static String mensagemPadrao(HttpStatusCode status) {
@@ -108,11 +116,12 @@ public class ApiExceptionHandler {
             case 405 -> "Método não permitido para este endereço.";
             case 409 -> "A operação conflita com a etapa atual do paciente.";
             case 415 -> "Tipo de conteúdo não suportado.";
-            default -> status.is5xxServerError() ? ERRO_INTERNO : "Não foi possível concluir a operação.";
+            default -> "Não foi possível concluir a operação.";
         };
     }
 
     private static ResponseEntity<Map<String, String>> erro(HttpStatusCode status, String mensagem) {
-        return ResponseEntity.status(status).body(Map.of("erro", mensagem));
+        // JSON fixo: o erro sai no mesmo formato mesmo para quem pediu outro tipo (ex.: text/event-stream).
+        return ResponseEntity.status(status).contentType(MediaType.APPLICATION_JSON).body(Map.of("erro", mensagem));
     }
 }

@@ -13,11 +13,10 @@ import com.example.painel.repository.ConsultorioRepository;
 import com.example.painel.repository.PacienteRepository;
 import com.example.painel.repository.ProtocoloTempoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 import com.example.painel.exceptions.ConflitoDeEtapaException;
+import com.example.painel.exceptions.DadosInvalidosException;
 import com.example.painel.exceptions.RecursoNaoEncontradoException;
 
 import java.time.Clock;
@@ -187,7 +186,7 @@ public class PacienteService {
             String quem = atual.getConsultorio() != null && atual.getConsultorio().getNumero() != null
                     ? "pelo Consultório " + atual.getConsultorio().getNumero()
                     : "por outro consultório";
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Paciente já foi chamado " + quem);
+            throw new ConflitoDeEtapaException("Paciente já foi chamado " + quem);
         }
 
         Paciente p = buscarPorId(id);
@@ -218,8 +217,7 @@ public class PacienteService {
     @Transactional
     public void finalizarAtendimento(Long id, ComportamentoSuicida comportamentoSuicida, Risco riscoReclassificado) {
         if (comportamentoSuicida == null) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST, "comportamentoSuicida é obrigatório para finalizar a consulta");
+            throw new DadosInvalidosException("comportamentoSuicida é obrigatório para finalizar a consulta");
         }
 
         Paciente p = buscarPorId(id);
@@ -242,7 +240,7 @@ public class PacienteService {
                 .filter(pt -> pt.getTempoMaximoMinutos() != null)
                 .isPresent();
         if (!existeNoProtocolo) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+            throw new DadosInvalidosException(
                     "A cor " + novoRisco + " não existe no protocolo para o atendimento " + p.getTipo());
         }
 
@@ -273,8 +271,7 @@ public class PacienteService {
 
         if (p.getChamadaTriagemAt() == null || p.getStatus() != TipoStatus.CHAMADO
                 || p.getRisco() != null || p.getConsultorio() != null) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT, "Paciente não está aguardando triagem após chamada");
+            throw new ConflitoDeEtapaException("Paciente não está aguardando triagem após chamada");
         }
 
         p.setRechamadasTriagemCount(

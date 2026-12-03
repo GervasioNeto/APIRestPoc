@@ -17,7 +17,7 @@ class IndicadorServiceTests {
         assertThatThrownBy(() -> service.consultarIndicadores(agora, null)).isInstanceOf(IndicadorService.PeriodoInvalidoException.class);
         assertThatThrownBy(() -> service.consultarIndicadores(agora, agora.minusSeconds(1))).isInstanceOf(IndicadorService.PeriodoInvalidoException.class);
         assertThatThrownBy(() -> service.consultarIndicadores(agora, agora, null))
-                .isInstanceOf(IllegalArgumentException.class).hasMessage("escopo é obrigatório");
+                .isInstanceOf(com.example.painel.exceptions.DadosInvalidosException.class).hasMessage("escopo é obrigatório");
         verifyNoInteractions(repository);
     }
     @Test void agregacoesNulasEPercentuaisDecimais() {

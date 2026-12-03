@@ -16,7 +16,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.server.ResponseStatusException;
+import com.example.painel.exceptions.ConflitoDeEtapaException;
+import com.example.painel.exceptions.DadosInvalidosException;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -125,11 +126,11 @@ class PacienteServiceTests {
         when(pacienteRepository.findById(1L)).thenReturn(Optional.of(paciente));
 
         assertThatThrownBy(() -> pacienteService.chamarParaConsultorio(1L, 2L))
-                .isInstanceOf(ResponseStatusException.class)
+                .isInstanceOf(ConflitoDeEtapaException.class)
                 .satisfies(e -> {
-                    ResponseStatusException erro = (ResponseStatusException) e;
-                    assertThat(erro.getStatusCode()).isEqualTo(HttpStatus.CONFLICT);
-                    assertThat(erro.getReason()).isEqualTo("Paciente já foi chamado pelo Consultório 3");
+                    ConflitoDeEtapaException erro = (ConflitoDeEtapaException) e;
+                    assertThat(erro.getStatus()).isEqualTo(HttpStatus.CONFLICT);
+                    assertThat(erro.getMessage()).isEqualTo("Paciente já foi chamado pelo Consultório 3");
                 });
 
         verify(pacienteRepository, never()).save(any());
@@ -177,15 +178,15 @@ class PacienteServiceTests {
         when(pacienteRepository.findById(1L)).thenReturn(Optional.of(paciente));
 
         assertThatThrownBy(() -> pacienteService.rechamarTriagem(1L))
-                .isInstanceOf(org.springframework.web.server.ResponseStatusException.class);
+                .isInstanceOf(ConflitoDeEtapaException.class);
         paciente.setChamadaTriagemAt(LocalDateTime.now());
         paciente.setStatus(TipoStatus.FINALIZADO);
         assertThatThrownBy(() -> pacienteService.rechamarTriagem(1L))
-                .isInstanceOf(org.springframework.web.server.ResponseStatusException.class);
+                .isInstanceOf(ConflitoDeEtapaException.class);
         paciente.setStatus(TipoStatus.CHAMADO);
         paciente.setRisco(com.example.painel.enums.Risco.VERDE);
         assertThatThrownBy(() -> pacienteService.rechamarTriagem(1L))
-                .isInstanceOf(org.springframework.web.server.ResponseStatusException.class);
+                .isInstanceOf(ConflitoDeEtapaException.class);
 
         assertThat(paciente.getRechamadasTriagemCount()).isZero();
         verify(pacienteRepository, never()).save(any());
@@ -237,8 +238,7 @@ class PacienteServiceTests {
         when(pacienteRepository.findById(1L)).thenReturn(Optional.of(paciente));
 
         assertThatThrownBy(() -> pacienteService.rechamarPaciente(1L))
-                .isInstanceOf(ResponseStatusException.class)
-                .satisfies(e -> assertThat(((ResponseStatusException) e).getStatusCode()).isEqualTo(HttpStatus.CONFLICT));
+                .isInstanceOf(ConflitoDeEtapaException.class);
 
         assertThat(paciente.getRechamadasConsultorioCount()).isZero();
         verify(pacienteRepository, never()).save(any());
@@ -329,8 +329,7 @@ class PacienteServiceTests {
     @Test
     void finalizarAtendimentoSemAvaliacaoDeSuicidioERecusado() {
         assertThatThrownBy(() -> pacienteService.finalizarAtendimento(1L, null, null))
-                .isInstanceOf(ResponseStatusException.class)
-                .satisfies(e -> assertThat(((ResponseStatusException) e).getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST));
+                .isInstanceOf(DadosInvalidosException.class);
 
         verifyNoInteractions(pacienteRepository, chamadaPainelService);
     }
@@ -378,8 +377,7 @@ class PacienteServiceTests {
                 .thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> pacienteService.finalizarAtendimento(1L, ComportamentoSuicida.NENHUM, Risco.VERDE))
-                .isInstanceOf(ResponseStatusException.class)
-                .satisfies(e -> assertThat(((ResponseStatusException) e).getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST));
+                .isInstanceOf(DadosInvalidosException.class);
 
         assertThat(paciente.getRisco()).isEqualTo(Risco.LARANJA);
         assertThat(paciente.getRiscoTriagem()).isNull();

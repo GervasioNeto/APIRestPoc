@@ -104,8 +104,7 @@ class ChamadaPainelIntegrationTests {
         pacienteService.chamarParaConsultorio(paciente.getId(), primeiro.getId());
 
         assertThatThrownBy(() -> pacienteService.chamarParaConsultorio(paciente.getId(), segundo.getId()))
-                .isInstanceOf(org.springframework.web.server.ResponseStatusException.class)
-                .hasMessageContaining("409")
+                .isInstanceOf(com.example.painel.exceptions.ConflitoDeEtapaException.class)
                 .hasMessageContaining("Paciente já foi chamado pelo Consultório 6");
 
         assertThat(pacienteRepository.findById(paciente.getId()).orElseThrow().getConsultorio().getId())
