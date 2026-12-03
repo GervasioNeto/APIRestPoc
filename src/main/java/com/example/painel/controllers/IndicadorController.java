@@ -4,10 +4,8 @@ import com.example.painel.dto.IndicadoresResponse;
 import com.example.painel.services.IndicadorService;
 import com.example.painel.enums.EscopoIndicadores;
 import org.springframework.format.annotation.DateTimeFormat;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.time.LocalDateTime;
-import java.util.Map;
 
 /**
  * GET /indicadores?inicio=2026-09-01T00:00:00&amp;fim=2026-09-09T23:59:59
@@ -29,10 +27,5 @@ public class IndicadorController {
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime fim,
             @RequestParam(defaultValue = "GERAL") EscopoIndicadores escopo) {
         return service.consultarIndicadores(inicio, fim, escopo);
-    }
-
-    @ExceptionHandler(IndicadorService.PeriodoInvalidoException.class)
-    public ResponseEntity<Map<String, String>> periodoInvalido(IndicadorService.PeriodoInvalidoException ex) {
-        return ResponseEntity.badRequest().body(Map.of("erro", ex.getMessage()));
     }
 }

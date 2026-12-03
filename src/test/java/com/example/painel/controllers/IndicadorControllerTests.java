@@ -20,7 +20,8 @@ class IndicadorControllerTests {
     String fim = "2026-09-09T23:59:59";
     @BeforeEach void setup() {
         service = mock(IndicadorService.class);
-        mvc = MockMvcBuilders.standaloneSetup(new IndicadorController(service)).build();
+        mvc = MockMvcBuilders.standaloneSetup(new IndicadorController(service))
+                .setControllerAdvice(new com.example.painel.exceptions.ApiExceptionHandler()).build();
     }
     @Test void consultaValida() throws Exception {
         when(service.consultarIndicadores(any(), any(), any())).thenReturn(new IndicadoresResponse(
@@ -60,12 +61,16 @@ class IndicadorControllerTests {
         mvc.perform(get("/indicadores").param("inicio", "invalido").param("fim", fim)).andExpect(status().isBadRequest());
         mvc.perform(get("/indicadores").param("inicio", inicio).param("fim", "2026-02-30T00:00:00")).andExpect(status().isBadRequest());
         mvc.perform(get("/indicadores").param("inicio", inicio).param("fim", fim).param("escopo", "OUTRO"))
-                .andExpect(status().isBadRequest());
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.erro").value("Valor inválido para o parâmetro escopo: OUTRO"));
+        mvc.perform(get("/indicadores").param("fim", fim))
+                .andExpect(jsonPath("$.erro").value("Parâmetro obrigatório ausente: inicio"));
         verifyNoInteractions(service);
     }
     @Test void periodoInvertido() throws Exception {
         when(service.consultarIndicadores(any(), any(), any())).thenThrow(new IndicadorService.PeriodoInvalidoException());
-        mvc.perform(get("/indicadores").param("inicio", fim).param("fim", inicio)).andExpect(status().isBadRequest());
+        mvc.perform(get("/indicadores").param("inicio", fim).param("fim", inicio)).andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.erro").value("inicio e fim são obrigatórios; inicio deve ser menor ou igual a fim"));
     }
     @Test void periodoVazioEDatasIguais() throws Exception {
         when(service.consultarIndicadores(any(), any(), any())).thenReturn(new IndicadoresResponse(
@@ -81,11 +86,12 @@ class IndicadorControllerTests {
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("\"tempoMedioEntradaAteMedicoMinutos\":null")))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("\"tempoMedioEsperaMinutos\":null")));
     }
-    @Test void falhaDeBancoNaoVira400() {
+    @Test void falhaDeBancoVira500SemDetalheInterno() throws Exception {
         when(service.consultarIndicadores(any(), any(), any()))
-                .thenThrow(new org.springframework.dao.DataAccessResourceFailureException("indisponível"));
-        org.assertj.core.api.Assertions.assertThatThrownBy(() ->
-                mvc.perform(get("/indicadores").param("inicio", inicio).param("fim", fim)))
-                .hasCauseInstanceOf(org.springframework.dao.DataAccessResourceFailureException.class);
+                .thenThrow(new org.springframework.dao.DataAccessResourceFailureException("senha do banco: segredo"));
+        mvc.perform(get("/indicadores").param("inicio", inicio).param("fim", fim))
+                .andExpect(status().isInternalServerError())
+                .andExpect(jsonPath("$.erro").value("Erro interno no servidor. Tente novamente em instantes."))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("segredo"))));
     }
 }

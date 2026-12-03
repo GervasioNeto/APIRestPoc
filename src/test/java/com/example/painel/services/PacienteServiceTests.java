@@ -232,8 +232,8 @@ class PacienteServiceTests {
         when(pacienteRepository.findById(1L)).thenReturn(Optional.of(paciente));
 
         assertThatThrownBy(() -> pacienteService.rechamarPaciente(1L))
-                .isInstanceOf(RuntimeException.class)
-                .hasMessage("Paciente não está em atendimento");
+                .isInstanceOf(com.example.painel.exceptions.ConflitoDeEtapaException.class)
+                .hasMessageStartingWith("Paciente não está em atendimento");
 
         assertThat(paciente.getRechamadasConsultorioCount()).isZero();
         verify(pacienteRepository, never()).save(any());

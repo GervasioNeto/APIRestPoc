@@ -34,19 +34,21 @@ class PacienteControllerTests {
     private ProtocoloTempoRepository protocoloTempoRepository;
     private MockMvc mvc;
     private Paciente paciente;
+    private PacienteService service;
 
     @BeforeEach
     void setup() {
         repository = mock(PacienteRepository.class);
         painel = mock(ChamadaPainelService.class);
         protocoloTempoRepository = mock(ProtocoloTempoRepository.class);
-        PacienteService service = new PacienteService();
+        service = new PacienteService();
         ReflectionTestUtils.setField(service, "pacienteRepository", repository);
         ReflectionTestUtils.setField(service, "chamadaPainelService", painel);
         ReflectionTestUtils.setField(service, "protocoloTempoRepository", protocoloTempoRepository);
         PacienteController controller = new PacienteController();
         ReflectionTestUtils.setField(controller, "pacienteService", service);
-        mvc = MockMvcBuilders.standaloneSetup(controller).build();
+        mvc = MockMvcBuilders.standaloneSetup(controller)
+                .setControllerAdvice(new com.example.painel.exceptions.ApiExceptionHandler()).build();
         paciente = new Paciente();
         paciente.setId(1L);
         paciente.setStatus(TipoStatus.CHAMADO);
@@ -73,7 +75,8 @@ class PacienteControllerTests {
     void semChamadaInicialRetorna409SemSalvarOuPublicar() throws Exception {
         paciente.setChamadaTriagemAt(null);
         mvc.perform(put("/pacientes/1/rechamar-triagem"))
-                .andExpect(status().isConflict());
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.erro").value("Paciente não está aguardando triagem após chamada"));
         verify(repository, never()).save(any());
         verifyNoInteractions(painel);
     }
@@ -113,7 +116,8 @@ class PacienteControllerTests {
         when(repository.existsById(99L)).thenReturn(false);
 
         mvc.perform(get("/pacientes/99/chamadas"))
-                .andExpect(status().isNotFound());
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.erro").value("Paciente não encontrado com o ID: 99"));
         verifyNoInteractions(painel);
     }
 
@@ -224,5 +228,79 @@ class PacienteControllerTests {
                 .andExpect(status().isOk());
 
         org.assertj.core.api.Assertions.assertThat(paciente.getTriageNotes()).hasSize(Paciente.TRIAGE_NOTES_MAX_LENGTH);
+    }
+
+    // ---- BE-08: toda resposta de erro sai como { "erro": "..." } com o status certo ----
+
+    @Test
+    void pacienteInexistenteRetorna404ComMensagem() throws Exception {
+        when(repository.findById(99L)).thenReturn(Optional.empty());
+
+        mvc.perform(put("/pacientes/99/chamar-triagem"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.erro").value("Paciente não encontrado com o ID: 99"));
+    }
+
+    @Test
+    void consultorioInexistenteRetorna404ComMensagem() throws Exception {
+        var consultorios = mock(com.example.painel.repository.ConsultorioRepository.class);
+        when(consultorios.findById(7L)).thenReturn(Optional.empty());
+        ReflectionTestUtils.setField(service, "consultorioRepository", consultorios);
+
+        mvc.perform(put("/pacientes/1/chamar").param("consultorioId", "7"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.erro").value("Consultório não encontrado com o ID: 7"));
+    }
+
+    @Test
+    void rechamarSemConsultorioRetorna409ComMensagem() throws Exception {
+        mvc.perform(put("/pacientes/1/rechamar"))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.erro").value(
+                        "Paciente não está em atendimento: só dá para rechamar quem já foi chamado para um consultório"));
+        verifyNoInteractions(painel);
+    }
+
+    @Test
+    void parametroObrigatorioAusenteRetorna400() throws Exception {
+        mvc.perform(put("/pacientes/1/chamar"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.erro").value("Parâmetro obrigatório ausente: consultorioId"));
+    }
+
+    @Test
+    void idQueNaoENumeroRetorna400() throws Exception {
+        mvc.perform(put("/pacientes/abc/chamar-triagem"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.erro").value("Valor inválido para o parâmetro id: abc"));
+    }
+
+    @Test
+    void enumInexistenteNoCorpoRetorna400ComOCampo() throws Exception {
+        mvc.perform(put("/pacientes/1/finalizar")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"comportamentoSuicida\":\"TALVEZ\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.erro").value("Valor inválido para o campo comportamentoSuicida"));
+        verify(repository, never()).save(any());
+    }
+
+    @Test
+    void validacaoDoCorpoRetorna400ComAMensagemDoCampo() throws Exception {
+        mvc.perform(put("/pacientes/1/finalizar")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.erro").value("comportamentoSuicida é obrigatório para finalizar a consulta"));
+    }
+
+    @Test
+    void erroInesperadoRetorna500GenericoSemDetalheInterno() throws Exception {
+        when(repository.findAll()).thenThrow(new IllegalStateException("conexão jdbc:postgresql://segredo"));
+
+        mvc.perform(get("/pacientes"))
+                .andExpect(status().isInternalServerError())
+                .andExpect(jsonPath("$.erro").value("Erro interno no servidor. Tente novamente em instantes."))
+                .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("segredo"))));
     }
 }
