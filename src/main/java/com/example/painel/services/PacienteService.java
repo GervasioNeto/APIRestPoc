@@ -17,6 +17,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
+import com.example.painel.exceptions.ConflitoDeEtapaException;
+import com.example.painel.exceptions.RecursoNaoEncontradoException;
 
 import java.time.Clock;
 import java.time.LocalDateTime;
@@ -52,7 +54,7 @@ public class PacienteService {
 
     public Paciente buscarPorId(Long id) {
         return pacienteRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Paciente não encontrado com o ID: " + id));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Paciente não encontrado com o ID: " + id));
     }
 
     @Transactional
@@ -151,7 +153,7 @@ public class PacienteService {
     private static void exigirEtapa(Paciente p, String acao, Etapa... aceitas) {
         Etapa atual = etapaDe(p);
         if (!List.of(aceitas).contains(atual)) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT,
+            throw new ConflitoDeEtapaException(
                     "Não é possível " + acao + ": o paciente está " + atual.descricao + ". Atualize a tela.");
         }
     }
@@ -176,7 +178,7 @@ public class PacienteService {
     @Transactional
     public Paciente chamarParaConsultorio(Long id, Long consultorioId) {
         Consultorio c = consultorioRepository.findById(consultorioId)
-                .orElseThrow(() -> new RuntimeException("Consultório não encontrado"));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Consultório não encontrado com o ID: " + consultorioId));
         exigirEtapaParaChamarAoConsultorio(buscarPorId(id));
 
         // Dois médicos podem clicar quase juntos: só o primeiro reserva o paciente; o segundo recebe 409.
@@ -303,8 +305,7 @@ public class PacienteService {
 
     public List<HistoricoChamadaResponse> listarHistoricoChamadas(Long id) {
         if (!pacienteRepository.existsById(id)) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND, "Paciente não encontrado com o ID: " + id);
+            throw new RecursoNaoEncontradoException("Paciente não encontrado com o ID: " + id);
         }
 
         return chamadaPainelService.listarHistoricoDoPaciente(id);

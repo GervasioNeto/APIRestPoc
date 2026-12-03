@@ -7,7 +7,6 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.time.LocalDateTime;
-import java.util.Map;
 
 /**
  * GET /indicadores?inicio=2026-09-01T00:00:00&amp;fim=2026-09-09T23:59:59
@@ -39,10 +38,5 @@ public class IndicadorController {
     @PostMapping("/acesso")
     public ResponseEntity<Void> validarAcesso() {
         return ResponseEntity.noContent().build();
-    }
-
-    @ExceptionHandler(IndicadorService.PeriodoInvalidoException.class)
-    public ResponseEntity<Map<String, String>> periodoInvalido(IndicadorService.PeriodoInvalidoException ex) {
-        return ResponseEntity.badRequest().body(Map.of("erro", ex.getMessage()));
     }
 }

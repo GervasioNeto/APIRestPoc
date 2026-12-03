@@ -23,7 +23,8 @@ class ProtocoloTempoControllerTests {
 
     @BeforeEach void setup() {
         service = mock(ProtocoloTempoService.class);
-        mvc = MockMvcBuilders.standaloneSetup(new ProtocoloTempoController(service)).build();
+        mvc = MockMvcBuilders.standaloneSetup(new ProtocoloTempoController(service))
+                .setControllerAdvice(new com.example.painel.exceptions.ApiExceptionHandler()).build();
     }
 
     @Test void listaProtocolos() throws Exception {

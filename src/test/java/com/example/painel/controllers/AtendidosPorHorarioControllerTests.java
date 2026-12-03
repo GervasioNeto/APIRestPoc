@@ -27,7 +27,8 @@ class AtendidosPorHorarioControllerTests {
 
     @BeforeEach void setup() {
         service = mock(AtendidosPorHorarioService.class);
-        mvc = MockMvcBuilders.standaloneSetup(new AtendidosPorHorarioController(service)).build();
+        mvc = MockMvcBuilders.standaloneSetup(new AtendidosPorHorarioController(service))
+                .setControllerAdvice(new com.example.painel.exceptions.ApiExceptionHandler()).build();
     }
 
     @Test void listaSemDadosPessoais() throws Exception {
