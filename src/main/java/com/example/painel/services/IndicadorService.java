@@ -7,6 +7,7 @@ import com.example.painel.enums.Risco;
 import com.example.painel.enums.EscopoIndicadores;
 import com.example.painel.enums.TipoAtendimento;
 import com.example.painel.enums.TipoStatus;
+import com.example.painel.exceptions.DadosInvalidosException;
 import com.example.painel.repository.IndicadorRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -40,7 +41,7 @@ public class IndicadorService {
 
     @Transactional(readOnly = true)
     public IndicadoresResponse consultarIndicadores(LocalDateTime inicio, LocalDateTime fim, EscopoIndicadores escopo) {
-        if (escopo == null) throw new IllegalArgumentException("escopo é obrigatório");
+        if (escopo == null) throw new DadosInvalidosException("escopo é obrigatório");
         boolean samu = escopo == EscopoIndicadores.SAMU;
         if (inicio == null || fim == null || inicio.isAfter(fim)) {
             throw new PeriodoInvalidoException();
@@ -117,7 +118,7 @@ public class IndicadorService {
                 .multiply(BigDecimal.valueOf(100)).divide(BigDecimal.valueOf(denominador), 2, RoundingMode.HALF_UP);
     }
 
-    public static class PeriodoInvalidoException extends IllegalArgumentException {
+    public static class PeriodoInvalidoException extends DadosInvalidosException {
         public PeriodoInvalidoException() {
             super("inicio e fim são obrigatórios; inicio deve ser menor ou igual a fim");
         }

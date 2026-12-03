@@ -5,6 +5,7 @@ import com.example.painel.dto.AtendidoPorHorarioResponse.Rechamada;
 import com.example.painel.entinty.ChamadaPainel;
 import com.example.painel.enums.EscopoIndicadores;
 import com.example.painel.enums.TipoChamadaPainel;
+import com.example.painel.exceptions.DadosInvalidosException;
 import com.example.painel.repository.ChamadaPainelRepository;
 import com.example.painel.repository.IndicadorRepository;
 import org.springframework.stereotype.Service;
@@ -30,7 +31,7 @@ public class AtendidosPorHorarioService {
      */
     @Transactional(readOnly = true)
     public List<AtendidoPorHorarioResponse> listar(LocalDateTime inicio, LocalDateTime fim, EscopoIndicadores escopo) {
-        if (escopo == null) throw new IllegalArgumentException("escopo é obrigatório");
+        if (escopo == null) throw new DadosInvalidosException("escopo é obrigatório");
         if (inicio == null || fim == null || inicio.isAfter(fim)) {
             throw new IndicadorService.PeriodoInvalidoException();
         }

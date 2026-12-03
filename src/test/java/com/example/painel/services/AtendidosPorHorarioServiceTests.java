@@ -27,7 +27,7 @@ class AtendidosPorHorarioServiceTests {
         assertThatThrownBy(() -> service.listar(inicio, inicio.minusSeconds(1), EscopoIndicadores.GERAL))
                 .isInstanceOf(IndicadorService.PeriodoInvalidoException.class);
         assertThatThrownBy(() -> service.listar(inicio, inicio, null))
-                .isInstanceOf(IllegalArgumentException.class).hasMessage("escopo é obrigatório");
+                .isInstanceOf(com.example.painel.exceptions.DadosInvalidosException.class).hasMessage("escopo é obrigatório");
         verifyNoInteractions(indicadorRepository, chamadaPainelRepository);
     }
 
