@@ -1,0 +1,882 @@
+{
+  "geradoPor": "gerar_seed_grande.mjs",
+  "semente": 20261212,
+  "pacientes": 3050,
+  "janelas": [
+    {
+      "id": "30-dias",
+      "titulo": "Últimos 30 dias (D-30 a D-1)",
+      "diasAntesDeD": {
+        "inicio": 30,
+        "fim": 1
+      },
+      "soContagens": false,
+      "GERAL": {
+        "indicadores": {
+          "cadastrados": 2716,
+          "classificados": 2546,
+          "atendidos": 2389,
+          "percentualClassificados": 93.74,
+          "percentualAtendidos": 87.96,
+          "tempoMedioAcolhimentoMinutos": 15.035713369258405,
+          "tempoMedioClassificacaoAteMedicoMinutos": 56.64407103825137,
+          "tempoMedioEntradaAteMedicoMinutos": 78.49648907103825,
+          "contagensPorRisco": {
+            "VERMELHO": 312,
+            "LARANJA": 849,
+            "AMARELO": 504,
+            "VERDE": 609,
+            "AZUL": 272,
+            "NAO_CLASSIFICADO": 0
+          },
+          "totalDesistencias": 327,
+          "desistenciasPorEtapa": {
+            "AGUARDANDO_TRIAGEM": 118,
+            "CHAMADO": 103,
+            "AGUARDANDO_CONSULTA": 106
+          },
+          "totalRechamadas": 802,
+          "rechamadasPorRisco": {
+            "VERMELHO": 95,
+            "LARANJA": 233,
+            "AMARELO": 130,
+            "VERDE": 158,
+            "AZUL": 71,
+            "NAO_CLASSIFICADO": 0
+          },
+          "pacientesRechamadosPorRisco": {
+            "VERMELHO": 70,
+            "LARANJA": 170,
+            "AMARELO": 99,
+            "VERDE": 113,
+            "AZUL": 54,
+            "NAO_CLASSIFICADO": 0
+          },
+          "porRiscoETipo": [
+            {
+              "risco": "VERMELHO",
+              "tipo": "CLINICO",
+              "tempoMedioEsperaMinutos": 2.3571120689655176,
+              "totalComProtocolo": 232,
+              "foraDoPrazo": 123,
+              "percentualForaDoPrazo": 53.02
+            },
+            {
+              "risco": "VERMELHO",
+              "tipo": "PSIQUIATRICO",
+              "tempoMedioEsperaMinutos": 5.440579710144927,
+              "totalComProtocolo": 69,
+              "foraDoPrazo": 36,
+              "percentualForaDoPrazo": 52.17
+            },
+            {
+              "risco": "VERMELHO",
+              "tipo": "SAMU",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "LARANJA",
+              "tipo": "CLINICO",
+              "tempoMedioEsperaMinutos": 8.03219497956801,
+              "totalComProtocolo": 571,
+              "foraDoPrazo": 111,
+              "percentualForaDoPrazo": 19.44
+            },
+            {
+              "risco": "LARANJA",
+              "tipo": "PSIQUIATRICO",
+              "tempoMedioEsperaMinutos": 12.198047419804741,
+              "totalComProtocolo": 239,
+              "foraDoPrazo": 63,
+              "percentualForaDoPrazo": 26.36
+            },
+            {
+              "risco": "LARANJA",
+              "tipo": "SAMU",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "AMARELO",
+              "tipo": "CLINICO",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "AMARELO",
+              "tipo": "PSIQUIATRICO",
+              "tempoMedioEsperaMinutos": 49.89979423868313,
+              "totalComProtocolo": 486,
+              "foraDoPrazo": 110,
+              "percentualForaDoPrazo": 22.63
+            },
+            {
+              "risco": "AMARELO",
+              "tipo": "SAMU",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "VERDE",
+              "tipo": "CLINICO",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "VERDE",
+              "tipo": "PSIQUIATRICO",
+              "tempoMedioEsperaMinutos": 93.84837328767122,
+              "totalComProtocolo": 584,
+              "foraDoPrazo": 108,
+              "percentualForaDoPrazo": 18.49
+            },
+            {
+              "risco": "VERDE",
+              "tipo": "SAMU",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "AZUL",
+              "tipo": "CLINICO",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "AZUL",
+              "tipo": "PSIQUIATRICO",
+              "tempoMedioEsperaMinutos": 195.86415701415703,
+              "totalComProtocolo": 259,
+              "foraDoPrazo": 61,
+              "percentualForaDoPrazo": 23.55
+            },
+            {
+              "risco": "AZUL",
+              "tipo": "SAMU",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            }
+          ],
+          "comportamentoSuicida": {
+            "NENHUM": 1836,
+            "IDEACAO": 414,
+            "TENTATIVA": 139
+          },
+          "atendidosSemAvaliacaoSuicida": 0
+        },
+        "atendidosPorTurno": {
+          "Madrugada": {
+            "atendidos": 183,
+            "rechamadas": 36
+          },
+          "Manhã": {
+            "atendidos": 805,
+            "rechamadas": 181
+          },
+          "Tarde": {
+            "atendidos": 845,
+            "rechamadas": 221
+          },
+          "Noite": {
+            "atendidos": 556,
+            "rechamadas": 135
+          }
+        }
+      },
+      "SAMU": {
+        "indicadores": {
+          "cadastrados": 284,
+          "classificados": 284,
+          "atendidos": 280,
+          "percentualClassificados": 100,
+          "percentualAtendidos": 98.59,
+          "tempoMedioAcolhimentoMinutos": 15.994718309859156,
+          "tempoMedioClassificacaoAteMedicoMinutos": 7.706396713615024,
+          "tempoMedioEntradaAteMedicoMinutos": 30.479753521126764,
+          "contagensPorRisco": {
+            "VERMELHO": 0,
+            "LARANJA": 284,
+            "AMARELO": 0,
+            "VERDE": 0,
+            "AZUL": 0,
+            "NAO_CLASSIFICADO": 0
+          },
+          "totalDesistencias": 4,
+          "desistenciasPorEtapa": {
+            "AGUARDANDO_TRIAGEM": 0,
+            "CHAMADO": 4,
+            "AGUARDANDO_CONSULTA": 0
+          },
+          "totalRechamadas": 71,
+          "rechamadasPorRisco": {
+            "VERMELHO": 0,
+            "LARANJA": 71,
+            "AMARELO": 0,
+            "VERDE": 0,
+            "AZUL": 0,
+            "NAO_CLASSIFICADO": 0
+          },
+          "pacientesRechamadosPorRisco": {
+            "VERMELHO": 0,
+            "LARANJA": 60,
+            "AMARELO": 0,
+            "VERDE": 0,
+            "AZUL": 0,
+            "NAO_CLASSIFICADO": 0
+          },
+          "porRiscoETipo": [
+            {
+              "risco": "VERMELHO",
+              "tipo": "CLINICO",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "VERMELHO",
+              "tipo": "PSIQUIATRICO",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "VERMELHO",
+              "tipo": "SAMU",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "LARANJA",
+              "tipo": "CLINICO",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "LARANJA",
+              "tipo": "PSIQUIATRICO",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "LARANJA",
+              "tipo": "SAMU",
+              "tempoMedioEsperaMinutos": 7.706396713615024,
+              "totalComProtocolo": 284,
+              "foraDoPrazo": 54,
+              "percentualForaDoPrazo": 19.01
+            },
+            {
+              "risco": "AMARELO",
+              "tipo": "CLINICO",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "AMARELO",
+              "tipo": "PSIQUIATRICO",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "AMARELO",
+              "tipo": "SAMU",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "VERDE",
+              "tipo": "CLINICO",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "VERDE",
+              "tipo": "PSIQUIATRICO",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "VERDE",
+              "tipo": "SAMU",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "AZUL",
+              "tipo": "CLINICO",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "AZUL",
+              "tipo": "PSIQUIATRICO",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "AZUL",
+              "tipo": "SAMU",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            }
+          ],
+          "comportamentoSuicida": {
+            "NENHUM": 219,
+            "IDEACAO": 36,
+            "TENTATIVA": 25
+          },
+          "atendidosSemAvaliacaoSuicida": 0
+        },
+        "atendidosPorTurno": {
+          "Madrugada": {
+            "atendidos": 17,
+            "rechamadas": 7
+          },
+          "Manhã": {
+            "atendidos": 122,
+            "rechamadas": 21
+          },
+          "Tarde": {
+            "atendidos": 89,
+            "rechamadas": 27
+          },
+          "Noite": {
+            "atendidos": 52,
+            "rechamadas": 11
+          }
+        }
+      }
+    },
+    {
+      "id": "ontem",
+      "titulo": "Ontem (D-1)",
+      "diasAntesDeD": {
+        "inicio": 1,
+        "fim": 1
+      },
+      "soContagens": false,
+      "GERAL": {
+        "indicadores": {
+          "cadastrados": 74,
+          "classificados": 71,
+          "atendidos": 67,
+          "percentualClassificados": 95.95,
+          "percentualAtendidos": 90.54,
+          "tempoMedioAcolhimentoMinutos": 13.382394366197184,
+          "tempoMedioClassificacaoAteMedicoMinutos": 56.34809523809523,
+          "tempoMedioEntradaAteMedicoMinutos": 76.55476190476192,
+          "contagensPorRisco": {
+            "VERMELHO": 11,
+            "LARANJA": 17,
+            "AMARELO": 17,
+            "VERDE": 20,
+            "AZUL": 6,
+            "NAO_CLASSIFICADO": 0
+          },
+          "totalDesistencias": 7,
+          "desistenciasPorEtapa": {
+            "AGUARDANDO_TRIAGEM": 3,
+            "CHAMADO": 3,
+            "AGUARDANDO_CONSULTA": 1
+          },
+          "totalRechamadas": 30,
+          "rechamadasPorRisco": {
+            "VERMELHO": 2,
+            "LARANJA": 7,
+            "AMARELO": 7,
+            "VERDE": 14,
+            "AZUL": 0,
+            "NAO_CLASSIFICADO": 0
+          },
+          "pacientesRechamadosPorRisco": {
+            "VERMELHO": 1,
+            "LARANJA": 5,
+            "AMARELO": 5,
+            "VERDE": 9,
+            "AZUL": 0,
+            "NAO_CLASSIFICADO": 0
+          },
+          "porRiscoETipo": [
+            {
+              "risco": "VERMELHO",
+              "tipo": "CLINICO",
+              "tempoMedioEsperaMinutos": 3.7685185185185186,
+              "totalComProtocolo": 9,
+              "foraDoPrazo": 6,
+              "percentualForaDoPrazo": 66.67
+            },
+            {
+              "risco": "VERMELHO",
+              "tipo": "PSIQUIATRICO",
+              "tempoMedioEsperaMinutos": 3.1416666666666666,
+              "totalComProtocolo": 2,
+              "foraDoPrazo": 2,
+              "percentualForaDoPrazo": 100
+            },
+            {
+              "risco": "VERMELHO",
+              "tipo": "SAMU",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "LARANJA",
+              "tipo": "CLINICO",
+              "tempoMedioEsperaMinutos": 9.633333333333333,
+              "totalComProtocolo": 9,
+              "foraDoPrazo": 3,
+              "percentualForaDoPrazo": 33.33
+            },
+            {
+              "risco": "LARANJA",
+              "tipo": "PSIQUIATRICO",
+              "tempoMedioEsperaMinutos": 7.254166666666666,
+              "totalComProtocolo": 8,
+              "foraDoPrazo": 1,
+              "percentualForaDoPrazo": 12.5
+            },
+            {
+              "risco": "LARANJA",
+              "tipo": "SAMU",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "AMARELO",
+              "tipo": "CLINICO",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "AMARELO",
+              "tipo": "PSIQUIATRICO",
+              "tempoMedioEsperaMinutos": 50.921875,
+              "totalComProtocolo": 16,
+              "foraDoPrazo": 4,
+              "percentualForaDoPrazo": 25
+            },
+            {
+              "risco": "AMARELO",
+              "tipo": "SAMU",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "VERDE",
+              "tipo": "CLINICO",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "VERDE",
+              "tipo": "PSIQUIATRICO",
+              "tempoMedioEsperaMinutos": 95.13583333333332,
+              "totalComProtocolo": 20,
+              "foraDoPrazo": 3,
+              "percentualForaDoPrazo": 15
+            },
+            {
+              "risco": "VERDE",
+              "tipo": "SAMU",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "AZUL",
+              "tipo": "CLINICO",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "AZUL",
+              "tipo": "PSIQUIATRICO",
+              "tempoMedioEsperaMinutos": 173.6611111111111,
+              "totalComProtocolo": 6,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "AZUL",
+              "tipo": "SAMU",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            }
+          ],
+          "comportamentoSuicida": {
+            "NENHUM": 50,
+            "IDEACAO": 12,
+            "TENTATIVA": 5
+          },
+          "atendidosSemAvaliacaoSuicida": 0
+        },
+        "atendidosPorTurno": {
+          "Madrugada": {
+            "atendidos": 7,
+            "rechamadas": 5
+          },
+          "Manhã": {
+            "atendidos": 20,
+            "rechamadas": 2
+          },
+          "Tarde": {
+            "atendidos": 30,
+            "rechamadas": 13
+          },
+          "Noite": {
+            "atendidos": 10,
+            "rechamadas": 5
+          }
+        }
+      },
+      "SAMU": {
+        "indicadores": {
+          "cadastrados": 13,
+          "classificados": 13,
+          "atendidos": 13,
+          "percentualClassificados": 100,
+          "percentualAtendidos": 100,
+          "tempoMedioAcolhimentoMinutos": 17.112820512820512,
+          "tempoMedioClassificacaoAteMedicoMinutos": 9.416666666666666,
+          "tempoMedioEntradaAteMedicoMinutos": 34.44358974358975,
+          "contagensPorRisco": {
+            "VERMELHO": 0,
+            "LARANJA": 13,
+            "AMARELO": 0,
+            "VERDE": 0,
+            "AZUL": 0,
+            "NAO_CLASSIFICADO": 0
+          },
+          "totalDesistencias": 0,
+          "desistenciasPorEtapa": {
+            "AGUARDANDO_TRIAGEM": 0,
+            "CHAMADO": 0,
+            "AGUARDANDO_CONSULTA": 0
+          },
+          "totalRechamadas": 4,
+          "rechamadasPorRisco": {
+            "VERMELHO": 0,
+            "LARANJA": 4,
+            "AMARELO": 0,
+            "VERDE": 0,
+            "AZUL": 0,
+            "NAO_CLASSIFICADO": 0
+          },
+          "pacientesRechamadosPorRisco": {
+            "VERMELHO": 0,
+            "LARANJA": 3,
+            "AMARELO": 0,
+            "VERDE": 0,
+            "AZUL": 0,
+            "NAO_CLASSIFICADO": 0
+          },
+          "porRiscoETipo": [
+            {
+              "risco": "VERMELHO",
+              "tipo": "CLINICO",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "VERMELHO",
+              "tipo": "PSIQUIATRICO",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "VERMELHO",
+              "tipo": "SAMU",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "LARANJA",
+              "tipo": "CLINICO",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "LARANJA",
+              "tipo": "PSIQUIATRICO",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "LARANJA",
+              "tipo": "SAMU",
+              "tempoMedioEsperaMinutos": 9.416666666666666,
+              "totalComProtocolo": 13,
+              "foraDoPrazo": 2,
+              "percentualForaDoPrazo": 15.38
+            },
+            {
+              "risco": "AMARELO",
+              "tipo": "CLINICO",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "AMARELO",
+              "tipo": "PSIQUIATRICO",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "AMARELO",
+              "tipo": "SAMU",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "VERDE",
+              "tipo": "CLINICO",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "VERDE",
+              "tipo": "PSIQUIATRICO",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "VERDE",
+              "tipo": "SAMU",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "AZUL",
+              "tipo": "CLINICO",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "AZUL",
+              "tipo": "PSIQUIATRICO",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            },
+            {
+              "risco": "AZUL",
+              "tipo": "SAMU",
+              "tempoMedioEsperaMinutos": null,
+              "totalComProtocolo": 0,
+              "foraDoPrazo": 0,
+              "percentualForaDoPrazo": 0
+            }
+          ],
+          "comportamentoSuicida": {
+            "NENHUM": 9,
+            "IDEACAO": 2,
+            "TENTATIVA": 2
+          },
+          "atendidosSemAvaliacaoSuicida": 0
+        },
+        "atendidosPorTurno": {
+          "Madrugada": {
+            "atendidos": 0,
+            "rechamadas": 0
+          },
+          "Manhã": {
+            "atendidos": 4,
+            "rechamadas": 0
+          },
+          "Tarde": {
+            "atendidos": 7,
+            "rechamadas": 2
+          },
+          "Noite": {
+            "atendidos": 2,
+            "rechamadas": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "hoje",
+      "titulo": "Hoje (D), logo depois de rodar o seed",
+      "diasAntesDeD": {
+        "inicio": 0,
+        "fim": 0
+      },
+      "soContagens": true,
+      "GERAL": {
+        "indicadores": {
+          "cadastrados": 50,
+          "classificados": 35,
+          "atendidos": 20,
+          "percentualClassificados": 70,
+          "percentualAtendidos": 40,
+          "contagensPorRisco": {
+            "VERMELHO": 1,
+            "LARANJA": 20,
+            "AMARELO": 2,
+            "VERDE": 11,
+            "AZUL": 1,
+            "NAO_CLASSIFICADO": 0
+          },
+          "totalDesistencias": 0,
+          "desistenciasPorEtapa": {
+            "AGUARDANDO_TRIAGEM": 0,
+            "CHAMADO": 0,
+            "AGUARDANDO_CONSULTA": 0
+          },
+          "totalRechamadas": 9,
+          "rechamadasPorRisco": {
+            "VERMELHO": 0,
+            "LARANJA": 7,
+            "AMARELO": 0,
+            "VERDE": 2,
+            "AZUL": 0,
+            "NAO_CLASSIFICADO": 0
+          },
+          "pacientesRechamadosPorRisco": {
+            "VERMELHO": 0,
+            "LARANJA": 3,
+            "AMARELO": 0,
+            "VERDE": 1,
+            "AZUL": 0,
+            "NAO_CLASSIFICADO": 0
+          },
+          "comportamentoSuicida": {
+            "NENHUM": 16,
+            "IDEACAO": 2,
+            "TENTATIVA": 2
+          },
+          "atendidosSemAvaliacaoSuicida": 0
+        }
+      },
+      "SAMU": {
+        "indicadores": {
+          "cadastrados": 0,
+          "classificados": 0,
+          "atendidos": 0,
+          "percentualClassificados": 0,
+          "percentualAtendidos": 0,
+          "contagensPorRisco": {
+            "VERMELHO": 0,
+            "LARANJA": 0,
+            "AMARELO": 0,
+            "VERDE": 0,
+            "AZUL": 0,
+            "NAO_CLASSIFICADO": 0
+          },
+          "totalDesistencias": 0,
+          "desistenciasPorEtapa": {
+            "AGUARDANDO_TRIAGEM": 0,
+            "CHAMADO": 0,
+            "AGUARDANDO_CONSULTA": 0
+          },
+          "totalRechamadas": 0,
+          "rechamadasPorRisco": {
+            "VERMELHO": 0,
+            "LARANJA": 0,
+            "AMARELO": 0,
+            "VERDE": 0,
+            "AZUL": 0,
+            "NAO_CLASSIFICADO": 0
+          },
+          "pacientesRechamadosPorRisco": {
+            "VERMELHO": 0,
+            "LARANJA": 0,
+            "AMARELO": 0,
+            "VERDE": 0,
+            "AZUL": 0,
+            "NAO_CLASSIFICADO": 0
+          },
+          "comportamentoSuicida": {
+            "NENHUM": 0,
+            "IDEACAO": 0,
+            "TENTATIVA": 0
+          },
+          "atendidosSemAvaliacaoSuicida": 0
+        }
+      }
+    }
+  ]
+}

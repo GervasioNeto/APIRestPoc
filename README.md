@@ -65,6 +65,10 @@ escopo `SAMU` 2 / 2 / 2. O valor esperado de cada um dos 27 indicadores, nos doi
 [`docs/indicadores/gabarito_indicadores.pdf`](docs/indicadores/gabarito_indicadores.pdf).
 Os totais em `docs/indicadores/verificar_seed_teste.sql` (22 / 20 / 17) são sem filtro de escopo.
 
+Para testar com volume (3.050 pacientes em um mês, com as filas cheias, e um gabarito para conferir os
+indicadores), use o seed grande em [`docs/indicadores/seed-grande/`](docs/indicadores/seed-grande/README.md).
+Ele roda num banco separado.
+
 ## Rodando
 
 ```sh
