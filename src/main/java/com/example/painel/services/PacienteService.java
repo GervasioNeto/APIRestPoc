@@ -88,6 +88,11 @@ public class PacienteService {
         return pacienteRepository.save(p);
     }
 
+    // Pacientes parados no fluxo desde antes do limite, para a rotina de encerramento automático (BE-09).
+    public List<Long> idsParadosComChegadaAntesDe(LocalDateTime limite) {
+        return pacienteRepository.buscarIdsParadosComChegadaAntesDe(limite);
+    }
+
     public List<Paciente> listarFilaMedica() {
         List<Paciente> fila = pacienteRepository.buscarFilaDeEsperaOrdenada();
         if (fila.isEmpty()) {
@@ -256,7 +261,8 @@ public class PacienteService {
         // As três etapas de status: aguardando acolhimento, chamado (acolhimento ou consultório) e aguardando consulta.
         exigirEtapa(p, "registrar desistência", Etapa.AGUARDANDO_ACOLHIMENTO, Etapa.CHAMADO_ACOLHIMENTO,
                 Etapa.AGUARDANDO_CONSULTA, Etapa.CHAMADO_CONSULTORIO);
-        p.setEtapaDesistencia(p.getStatus());
+        // Status nulo (registro antigo) é a fila do acolhimento, como em etapaDe.
+        p.setEtapaDesistencia(p.getStatus() == null ? TipoStatus.AGUARDANDO_TRIAGEM : p.getStatus());
         p.setStatus(TipoStatus.DESISTENCIA);
         p.setAtendimentoFinalizadoAt(LocalDateTime.now(clock));
         anonimizar(p);

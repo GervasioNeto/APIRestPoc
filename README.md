@@ -101,6 +101,17 @@ mensagem, sem gravar nada nem chamar no painel (tela desatualizada ou clique dup
 | `PUT /pacientes/{id}/rechamar` e `/finalizar` | chamado ao consultório |
 | `PUT /pacientes/{id}/desistencia` | aguardando acolhimento, chamado (acolhimento ou consultório) ou aguardando consulta |
 
+### Encerramento automático de pacientes parados (LGPD)
+
+Quem vai embora sem ninguém registrar a desistência ficaria com nome e CPF no banco para sempre e
+continuaria aparecendo na fila. Por isso, todo dia às **03:00** (horário de Fortaleza) a rotina
+`EncerramentoAutomaticoRotina` encerra como **desistência** quem ainda está aguardando acolhimento,
+chamado ou aguardando consulta com **chegada há mais de `PACIENTE_ENCERRAMENTO_HORAS`** (padrão 24,
+no `.env`). Ela usa o mesmo `registrarDesistencia` da tela: anonimiza nome, CPF e notas, anonimiza as
+chamadas do painel e registra a etapa da desistência. O valor das horas deve ser combinado com o
+hospital; `0` desliga a rotina. O horário pode ser trocado com `PACIENTE_ENCERRAMENTO_CRON`
+(formato cron do Spring). O log só traz a quantidade e os ids, nunca nome ou CPF.
+
 ## Testes
 
 ```sh

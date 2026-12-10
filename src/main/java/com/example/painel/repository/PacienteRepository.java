@@ -9,6 +9,7 @@
     import org.springframework.data.repository.query.Param;
     import org.springframework.stereotype.Repository;
 
+    import java.time.LocalDateTime;
     import java.util.List;
 
     @Repository
@@ -49,4 +50,12 @@
         List<Paciente> buscarFilaDeAcolhimentoOrdenada();
 
         List<Paciente> findByRisco(Risco risco);
+
+        // Ainda no fluxo (status nulo conta como na fila) e com chegada antes do limite: candidatos ao
+        // encerramento automático (BE-09). Paciente sem chegadaAt não tem como ser medido e fica de fora.
+        @Query("SELECT p.id FROM Paciente p " +
+                "WHERE (p.status IS NULL OR p.status IN ('AGUARDANDO_TRIAGEM', 'CHAMADO', 'AGUARDANDO_CONSULTA')) " +
+                "AND p.chegadaAt < :limite " +
+                "ORDER BY p.chegadaAt ASC, p.id ASC")
+        List<Long> buscarIdsParadosComChegadaAntesDe(@Param("limite") LocalDateTime limite);
     }
